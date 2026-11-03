@@ -1,0 +1,158 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f3f5f9;
+    color: #202938;
+    padding: 35px 16px;
+}
+
+.container {
+    max-width: 950px;
+    margin: auto;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+header p {
+    color: #687386;
+}
+
+main {
+    background: white;
+    padding: 30px;
+    border-radius: 14px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.06);
+}
+
+section {
+    margin-bottom: 30px;
+}
+
+section h2 {
+    font-size: 19px;
+    margin-bottom: 18px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #e5e9f0;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+label {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+input, select {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #d5dbe5;
+    border-radius: 7px;
+    background: white;
+    font-size: 14px;
+    color: #202938;
+}
+
+input:focus, select:focus {
+    outline: 2px solid #9ab9f8;
+    border-color: #3975df;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    background: #2864d8;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #194eae;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.result {
+    margin-top: 25px;
+    padding: 22px;
+    border-radius: 10px;
+    background: #f1f5fb;
+}
+
+.result h2 {
+    margin-bottom: 15px;
+}
+
+#predictionText {
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+#probabilityText {
+    margin-bottom: 12px;
+}
+
+.progress {
+    height: 12px;
+    background: #dce3ed;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+#probabilityBar {
+    width: 0%;
+    height: 100%;
+    background: #2864d8;
+    transition: width 0.4s ease;
+}
+
+.hidden {
+    display: none;
+}
+
+.error {
+    color: #d32f2f;
+    margin-top: 15px;
+}
+
+@media (max-width: 600px) {
+    main {
+        padding: 20px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    header h1 {
+        font-size: 24px;
+    }
+}

@@ -1,0 +1,19 @@
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: customer-churn-api
+    ports:
+      - "8000:8000"
+
+  frontend:
+    build:
+      context: ./app
+      dockerfile: Dockerfile
+    image: customer-churn-frontend
+    ports:
+      - "5500:80"
+    depends_on:
+      - backend

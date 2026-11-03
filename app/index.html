@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Churn Prediction</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Customer Churn Prediction</h1>
+            <p>AI-powered telecom customer retention analysis</p>
+        </header>
+
+        <main>
+            <form id="churnForm">
+                <section>
+                    <h2>Personal Information</h2>
+                    <div class="form-grid">
+                        <label>Gender
+                            <select name="gender" required>
+                                <option>Male</option>
+                                <option>Female</option>
+                            </select>
+                        </label>
+                        <label>Senior Citizen
+                            <select name="SeniorCitizen">
+                                <option value="0">No</option>
+                                <option value="1">Yes</option>
+                            </select>
+                        </label>
+                        <label>Partner
+                            <select name="Partner"><option>Yes</option><option>No</option></select>
+                        </label>
+                        <label>Dependents
+                            <select name="Dependents"><option>Yes</option><option>No</option></select>
+                        </label>
+                    </div>
+                </section>
+
+                <section>
+                    <h2>Account Information</h2>
+                    <div class="form-grid">
+                        <label>Tenure (Months)
+                            <input type="number" name="tenure" min="0" required value="12">
+                        </label>
+                        <label>Contract
+                            <select name="Contract">
+                                <option>Month-to-month</option>
+                                <option>One year</option>
+                                <option>Two year</option>
+                            </select>
+                        </label>
+                        <label>Paperless Billing
+                            <select name="PaperlessBilling"><option>Yes</option><option>No</option></select>
+                        </label>
+                        <label>Payment Method
+                            <select name="PaymentMethod">
+                                <option>Electronic check</option>
+                                <option>Mailed check</option>
+                                <option>Bank transfer (automatic)</option>
+                                <option>Credit card (automatic)</option>
+                            </select>
+                        </label>
+                    </div>
+                </section>
+
+                <section>
+                    <h2>Services</h2>
+                    <div class="form-grid">
+                        <label>Phone Service
+                            <select name="PhoneService"><option>Yes</option><option>No</option></select>
+                        </label>
+                        <label>Multiple Lines
+                            <select name="MultipleLines">
+                                <option>No</option><option>Yes</option><option>No phone service</option>
+                            </select>
+                        </label>
+                        <label>Internet Service
+                            <select name="InternetService">
+                                <option>DSL</option><option>Fiber optic</option><option>No</option>
+                            </select>
+                        </label>
+                        <label>Online Security
+                            <select name="OnlineSecurity">
+                                <option>No</option><option>Yes</option><option>No internet service</option>
+                            </select>
+                        </label>
+                        <label>Online Backup
+                            <select name="OnlineBackup">
+                                <option>No</option><option>Yes</option><option>No internet service</option>
+                            </select>
+                        </label>
+                        <label>Device Protection
+                            <select name="DeviceProtection">
+                                <option>No</option><option>Yes</option><option>No internet service</option>
+                            </select>
+                        </label>
+                        <label>Tech Support
+                            <select name="TechSupport">
+                                <option>No</option><option>Yes</option><option>No internet service</option>
+                            </select>
+                        </label>
+                        <label>Streaming TV
+                            <select name="StreamingTV">
+                                <option>No</option><option>Yes</option><option>No internet service</option>
+                            </select>
+                        </label>
+                        <label>Streaming Movies
+                            <select name="StreamingMovies">
+                                <option>No</option><option>Yes</option><option>No internet service</option>
+                            </select>
+                        </label>
+                    </div>
+                </section>
+
+                <section>
+                    <h2>Billing Information</h2>
+                    <div class="form-grid">
+                        <label>Monthly Charges (₹)
+                            <input type="number" name="MonthlyCharges" min="0" step="0.01" required value="70">
+                        </label>
+                        <label>Total Charges (₹)
+                            <input type="number" name="TotalCharges" min="0" step="0.01" required value="840">
+                        </label>
+                    </div>
+                </section>
+
+                <button type="submit" id="predictBtn">Predict Churn</button>
+            </form>
+
+            <div id="result" class="result hidden" aria-live="polite">
+                <h2>Prediction Result</h2>
+                <p id="predictionText"></p>
+                <p id="probabilityText"></p>
+                <div class="progress">
+                    <div id="probabilityBar"></div>
+                </div>
+            </div>
+            <p id="errorMessage" class="error" aria-live="polite"></p>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
